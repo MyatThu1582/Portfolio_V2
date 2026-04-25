@@ -1,0 +1,68 @@
+/* Tailwind entry file for Tailwind v4
+	Tailwind v4 replaces the old @tailwind rules with import-style directives.
+	See postcss.config.js for Tailwind/PostCSS integration.
+*/
+
+@import "tailwindcss";
+
+/* Add your custom CSS below */
+/* For example:
+	body { @apply bg-white text-gray-900; }
+*/
+/* Ensure common classes are available */
+@layer utilities {
+  .text-2xl { font-size: 1.5rem; line-height: 2rem; }
+  .font-bold { font-weight: 700; }
+}
+.wave span {
+  display: inline-block;
+  transition: all 0.3s ease;
+  color: rgb(206, 203, 203);
+}
+
+/* Hover triggers wave animation on individual letters */
+.group:hover .wave span {
+  animation: wave 0.8s ease-in-out forwards;
+  color: #14b8a6; /* Tailwind teal-400 */
+}
+
+/* Staggered delays for each letter */
+.group:hover .wave span:nth-child(1) { animation-delay: 0s; }
+.group:hover .wave span:nth-child(2) { animation-delay: 0.1s; }
+.group:hover .wave span:nth-child(3) { animation-delay: 0.2s; }
+.group:hover .wave span:nth-child(4) { animation-delay: 0.3s; }
+.group:hover .wave span:nth-child(5) { animation-delay: 0.4s; }
+.group:hover .wave span:nth-child(6) { animation-delay: 0.5s; }
+.group:hover .wave span:nth-child(7) { animation-delay: 0.6s; }
+.group:hover .wave span:nth-child(8) { animation-delay: 0.7s; }
+
+/* Keyframes for the bounce/wave effect */
+@keyframes wave {
+  0% { 
+    transform: translateY(0) scale(1); 
+    color: white;
+  }
+  25% { 
+    transform: translateY(-15px) scale(1.1); 
+    color: #14b8a6;
+  }
+  50% { 
+    transform: translateY(10px) scale(1.05); 
+    color: #14b8a6;
+  }
+  75% { 
+    transform: translateY(-5px) scale(1.02); 
+    color: #14b8a6;
+  }
+  100% { 
+    transform: translateY(0) scale(1); 
+    color: #14b8a6;
+  }
+}
+
+/* Reset animation when not hovering */
+.group:not(:hover) .wave span {
+  animation: none;
+  transform: translateY(0) scale(1);
+  transition: all 0.3s ease;
+}
